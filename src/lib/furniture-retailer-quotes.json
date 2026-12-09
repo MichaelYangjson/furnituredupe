@@ -1,0 +1,156 @@
+{
+  "ikea-70389356": {
+    "url": "https://www.ikea.com/us/en/p/borgeby-coffee-table-birch-veneer-70389356/",
+    "amountMinor": 19999,
+    "dimensionsInches": {
+      "width": 27.5,
+      "depth": 27.5,
+      "height": 16.5
+    },
+    "verifiedAt": "2026-11-26T03:29:27Z",
+    "availability": "check-zip"
+  },
+  "ikea-50515167": {
+    "url": "https://www.ikea.com/us/en/p/jakobsfors-coffee-table-dark-brown-stained-oak-veneer-50515167/",
+    "amountMinor": 9999,
+    "dimensionsInches": {
+      "width": 31.5,
+      "depth": 31.5,
+      "height": 16.5
+    },
+    "verifiedAt": "2026-11-26T03:29:28Z",
+    "availability": "check-zip"
+  },
+  "ikea-90540706": {
+    "url": "https://www.ikea.com/us/en/p/holmerud-coffee-table-oak-effect-90540706/",
+    "amountMinor": 8999,
+    "dimensionsInches": {
+      "width": 35.375,
+      "depth": 21.625,
+      "height": 15.75
+    },
+    "verifiedAt": "2026-11-26T03:30:36Z",
+    "availability": "check-zip"
+  },
+  "walker-43812968366146": {
+    "url": "https://walkeredison.com/products/modern-fluted-lift-top-38-6-coffee-table?variant=43812968366146",
+    "amountMinor": 34200,
+    "dimensionsInches": {
+      "width": 38.6,
+      "depth": 26.8,
+      "height": 13.8
+    },
+    "verifiedAt": "2026-11-26T03:29:27Z",
+    "availability": "retailer-in-stock"
+  },
+  "ikea-80619880": {
+    "url": "https://www.ikea.com/us/en/p/borgeby-side-table-birch-veneer-80619880/",
+    "amountMinor": 8999,
+    "dimensionsInches": {
+      "width": 18.125,
+      "depth": 18.125,
+      "height": 21.625
+    },
+    "verifiedAt": "2026-11-26T03:29:29Z",
+    "availability": "check-zip"
+  },
+  "ikea-30349452": {
+    "url": "https://www.ikea.com/us/en/p/kvistbro-storage-table-white-30349452/",
+    "amountMinor": 2999,
+    "dimensionsInches": {
+      "width": 17.375,
+      "depth": 17.375,
+      "height": 16.5
+    },
+    "verifiedAt": "2026-11-26T03:30:33Z",
+    "availability": "check-zip"
+  },
+  "ikea-50411990": {
+    "url": "https://www.ikea.com/us/en/p/gladom-tray-table-black-50411990/",
+    "amountMinor": 1999,
+    "dimensionsInches": {
+      "width": 17.5,
+      "depth": 17.5,
+      "height": 20.625
+    },
+    "verifiedAt": "2026-11-26T03:30:33Z",
+    "availability": "check-zip"
+  },
+  "ikea-80104268": {
+    "url": "https://www.ikea.com/us/en/p/lack-side-table-black-brown-80104268/",
+    "amountMinor": 1699,
+    "dimensionsInches": {
+      "width": 21.625,
+      "depth": 21.625,
+      "height": 17.75
+    },
+    "verifiedAt": "2026-11-26T03:30:37Z",
+    "availability": "check-zip"
+  },
+  "nathan-44691918094422": {
+    "url": "https://nathanjames.com/products/wood-2-tier-coastal-side-table-with-seagrass-shelf-light-brown?variant=44691918094422",
+    "amountMinor": 18899,
+    "dimensionsInches": {
+      "width": 20,
+      "depth": 20,
+      "height": 22.3
+    },
+    "verifiedAt": "2026-11-26T03:29:31Z",
+    "availability": "retailer-in-stock"
+  },
+  "ikea-40555309": {
+    "url": "https://www.ikea.com/us/en/p/skalboda-armchair-orange-40555309/",
+    "amountMinor": 9999,
+    "dimensionsInches": {
+      "width": 25.25,
+      "depth": 27.125,
+      "height": 28
+    },
+    "verifiedAt": "2026-11-26T03:29:26Z",
+    "availability": "check-zip"
+  },
+  "ikea-40581921": {
+    "url": "https://www.ikea.com/us/en/p/dyvlinge-swivel-chair-kelinge-orange-40581921/",
+    "amountMinor": 19900,
+    "dimensionsInches": {
+      "width": 24.75,
+      "depth": 29.5,
+      "height": 26.75
+    },
+    "verifiedAt": "2026-11-26T03:29:27Z",
+    "availability": "check-zip"
+  },
+  "ikea-40618689": {
+    "url": "https://www.ikea.com/us/en/p/lillesaeter-swivel-chair-axvall-off-white-40618689/",
+    "amountMinor": 39900,
+    "dimensionsInches": {
+      "width": 27.5,
+      "depth": 31.125,
+      "height": 28
+    },
+    "verifiedAt": "2026-11-26T03:30:33Z",
+    "availability": "check-zip"
+  },
+  "ikea-00624324": {
+    "url": "https://www.ikea.com/us/en/p/ekenaeset-armchair-oak-effect-kilanda-light-beige-00624324/",
+    "amountMinor": 34900,
+    "dimensionsInches": {
+      "width": 25.625,
+      "depth": 29.125,
+      "height": 29.5
+    },
+    "verifiedAt": "2026-11-26T03:30:32Z",
+    "availability": "check-zip"
+  },
+  "walker-44143701950530": {
+    "url": "https://walkeredison.com/products/traditional-upholstered-accent-chair-turned-wood-spindle-legs?variant=44143701950530",
+    "amountMinor": 26000,
+    "dimensionsInches": {
+      "width": 29.5,
+      "depth": 28.5,
+      "height": 38
+    },
+    "verifiedAt": "2026-11-26T03:29:27Z",
+    "availability": "retailer-in-stock"
+  }
+}

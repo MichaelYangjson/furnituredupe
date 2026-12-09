@@ -1,53 +1,24 @@
 export const meta = {
   title: 'Privacy Policy',
-  description: 'How we collect, use, and protect your personal information.',
-  updated_at: '2026-05-21',
+  description:
+    'How Furniture Dupe processes search requests and saved products.',
+  updated_at: '2026-11-22',
 };
 
-## Introduction
+Furniture Dupe lets you search for similar furniture without an account.
 
-We respect your privacy and are committed to protecting your personal data. This Privacy Policy explains how we collect, use, and safeguard your information when you use our service.
+## Search requests
 
-## Information We Collect
+We use the descriptions, product links, and photos you submit to find similar furniture. When you confirm photo processing, the image may be sent to Cloudflare Workers AI to identify furniture and to SerpApi for Google Lens matching. We send a merchant image URL for visual matching only when that use is authorized. Avoid including people, addresses, or other personal information in a search.
 
-We collect the following types of information to provide and improve our service:
+We process search photos in memory and do not save them to an account, application database, or public catalog. Remove an attachment before sending it, or start a new search or close the page to clear its preview. SerpApi says the temporary identifier for an uploaded image expires after ten minutes. The provider handles any retention of the image and related search records under its own terms. Use the [contact page](/contact) to ask about deletion or provider handling. Include the approximate time of the search and your reply email. Please do not send the photo again.
 
-1. **Account Information** — Your name, email address, and other details you provide when creating an account.
-2. **Usage Data** — Information about how you interact with the service, including features accessed, frequency of use, and interaction patterns.
-3. **Device Information** — Device type, operating system, and browser type, used to optimize compatibility and performance.
-4. **Cookies** — Small data files stored on your device to remember preferences and improve your experience.
-5. **Payment Information** — Billing details handled by trusted third-party payment processors. We do not store full card numbers on our servers.
+When you visit a retailer, it receives information according to its own privacy policy. See [Cloudflare Workers AI data usage](https://developers.cloudflare.com/workers-ai/platform/data-usage/) and the [SerpApi Image API](https://serpapi.com/image-api).
 
-## How We Use Your Information
+## Browser storage and shared links
 
-We use the data we collect to:
+Your shortlist and any search history kept by the site are stored in your browser. Clear the site's browser data to remove them. A shared search link includes the text or product link needed to repeat the search. Anyone with that link can see the included text. Shared links do not contain uploaded photos.
 
-- Provide, maintain, and improve the service.
-- Process transactions and send related confirmations.
-- Send technical notices, security alerts, and support messages.
-- Respond to your questions, feedback, and support requests.
-- Detect, prevent, and address fraud and abuse.
+## Infrastructure
 
-## Data Sharing
-
-We do not sell your personal information. We may share data only in these limited cases:
-
-- With service providers who help us operate the service, under confidentiality agreements.
-- To comply with legal obligations or respond to lawful requests from public authorities.
-- To protect our rights, property, or safety, or that of our users.
-
-## Data Security
-
-We implement industry-standard security measures including encryption in transit, access controls, and regular reviews. No method of transmission over the Internet is 100% secure, but we work continuously to protect your information.
-
-## Your Rights
-
-You have the right to access, update, export, or delete your personal information. You can do this through your account settings or by contacting us at the email address below.
-
-## Changes to This Policy
-
-We may update this Privacy Policy from time to time. We will notify you of any material changes by updating the date at the top of this page and, where appropriate, sending a notice through the service.
-
-## Contact Us
-
-If you have questions about this Privacy Policy, please contact us at the email address provided on our website.
+Cloudflare hosts Furniture Dupe and may process network details, such as IP addresses, to deliver and protect the service. We use request limits to keep search available.

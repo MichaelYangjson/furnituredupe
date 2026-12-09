@@ -2,6 +2,7 @@ type MinIntervalOptions = {
   intervalMs: number;
   keyPrefix?: string;
   extraKey?: string;
+  trustForwardedIp?: boolean;
 };
 
 type Store = Map<string, number>;
@@ -11,9 +12,17 @@ declare global {
 }
 
 // Prefer Cloudflare's unspoofable cf-connecting-ip over x-forwarded-for.
-function getClientIpFromRequest(request: Request): string {
+function getClientIpFromRequest(
+  request: Request,
+  trustForwardedIp = true
+): string {
   const cfIp = request.headers.get('cf-connecting-ip');
-  if (cfIp) return cfIp;
+  if (
+    cfIp &&
+    (trustForwardedIp || (globalThis as { __CF_ENV__?: unknown }).__CF_ENV__)
+  )
+    return cfIp;
+  if (!trustForwardedIp) return '';
   const xff = request.headers.get('x-forwarded-for');
   if (xff) return xff.split(',')[0]?.trim() || '';
   return request.headers.get('x-real-ip') || '';
@@ -35,7 +44,7 @@ function buildKey(request: Request, opts: MinIntervalOptions): string {
   const url = new URL(request.url);
   const who = opts.extraKey
     ? `user:${opts.extraKey}`
-    : `ip:${getClientIpFromRequest(request) || 'unknown'}`;
+    : `ip:${getClientIpFromRequest(request, opts.trustForwardedIp) || 'unknown'}`;
   const prefix = opts.keyPrefix || 'min-interval';
   return `${prefix}|${request.method}|${url.pathname}|${who}`;
 }

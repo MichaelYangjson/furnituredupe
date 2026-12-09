@@ -1,69 +1,98 @@
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, redirect } from '@tanstack/react-router';
+import { createServerFn } from '@tanstack/react-start';
 
 import { envConfigs } from '@/config';
+import { furniturePageHead } from '@/lib/furniture-seo';
 import { m } from '@/paraglide/messages.js';
-import { getLocale, locales, localizeUrl } from '@/paraglide/runtime.js';
-import { Blog } from '@/blocks/blog';
-import { CTA } from '@/blocks/cta';
-import { FAQ } from '@/blocks/faq';
-import { Features } from '@/blocks/features';
-import { Footer } from '@/blocks/footer';
-import { Header } from '@/blocks/header';
-import { Hero } from '@/blocks/hero';
-import { Pricing } from '@/blocks/pricing';
-import { SupportWidget } from '@/blocks/support-widget';
-import { getBlogPostsFn } from '@/content/posts/server';
+import { baseLocale, getLocale } from '@/paraglide/runtime.js';
+import { FurnitureHome } from '@/blocks/furniture-home';
 
-/**
- * Default landing page — demo content. Rewrite this file (and the blocks in
- * src/blocks/) for your project. The primitives in src/components/ stay.
- * See /quick-start or /clone-website to automate the rewrite.
- */
-function HomePage() {
-  const { posts } = Route.useLoaderData();
+import '@/styles/furniture.css';
 
-  return (
-    <div className="bg-background text-foreground flex min-h-screen flex-col">
-      <Header />
-      <main>
-        <Hero />
-        <Features />
-        <Pricing />
-        <FAQ />
-        <Blog posts={posts} />
-        <CTA />
-      </main>
-      <Footer />
-      <SupportWidget />
-    </div>
+const getFeaturedFurniture = createServerFn().handler(async () => {
+  const { listPublishedFurniture } =
+    await import('@/modules/furniture-catalog/service');
+  const furnitureCatalog = await listPublishedFurniture();
+  const { listRoomEdits } = await import('@/lib/room-edits.server');
+  const featured = ['chairs', 'coffee-tables', 'lighting', 'sofas'].flatMap(
+    (category) =>
+      furnitureCatalog.find((product) => product.category === category) ?? []
   );
+  return {
+    featured,
+    edits: (await listRoomEdits(getLocale(), furnitureCatalog)).slice(0, 3),
+  };
+});
+
+function HomePage() {
+  const { featured, edits } = Route.useLoaderData();
+  return <FurnitureHome featured={featured} edits={edits} />;
 }
 
 export const Route = createFileRoute('/')({
-  loader: async () => {
-    const locale = getLocale();
-    const posts = await getBlogPostsFn({ data: { locale, limit: 3 } });
-    return { locale, posts };
+  validateSearch: (search: Record<string, unknown>) => ({
+    q:
+      typeof search.q === 'string'
+        ? search.q.trim().slice(0, 700) || undefined
+        : undefined,
+  }),
+  beforeLoad: ({ search }) => {
+    if (search.q)
+      throw redirect({ to: '/search', search: { q: search.q }, replace: true });
   },
+  loader: async () => ({
+    locale: getLocale(),
+    ...(await getFeaturedFurniture()),
+  }),
   head: ({ loaderData }) => {
-    const locale = loaderData?.locale ?? 'en';
-    const urlFor = (loc: string) =>
-      localizeUrl(`${envConfigs.app_url}/`, { locale: loc as any }).href;
+    const locale = loaderData?.locale ?? baseLocale;
+    const title = m['furniture.meta_title']({}, { locale });
+    const description = m['furniture.meta_description']({}, { locale });
+    const { meta, links } = furniturePageHead({
+      path: '/',
+      locale,
+      title,
+      description,
+    });
+
     return {
       meta: [
+        ...meta,
         {
-          name: 'description',
-          content: m['landing.hero.subheadline']({}, { locale: locale as any }),
+          name: 'partnerboostverifycode',
+          content: '32dc01246faccb7f5b3cad5016dd5033',
+        },
+      ],
+      scripts: [
+        {
+          type: 'application/ld+json',
+          children: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'WebSite',
+            name: 'Furniture Dupe',
+            url: new URL('/', envConfigs.app_url).href,
+          }).replace(/</g, '\\u003c'),
         },
       ],
       links: [
-        { rel: 'canonical', href: urlFor(locale) },
-        ...locales.map((loc) => ({
-          rel: 'alternate',
-          hrefLang: loc,
-          href: urlFor(loc),
-        })),
-        { rel: 'alternate', hrefLang: 'x-default', href: urlFor('en') },
+        // Match the hero background's breakpoint in furniture.css.
+        {
+          rel: 'preload',
+          as: 'image',
+          href: '/imgs/editorial/furniture-hero-mobile.webp',
+          media: '(max-width: 700px)',
+          type: 'image/webp',
+          fetchPriority: 'high',
+        },
+        {
+          rel: 'preload',
+          as: 'image',
+          href: '/imgs/editorial/furniture-hero.webp',
+          media: '(width > 700px)',
+          type: 'image/webp',
+          fetchPriority: 'high',
+        },
+        ...links,
       ],
     };
   },

@@ -18,6 +18,7 @@ export const Route = createFileRoute('/pricing')({
     meta: loaderData
       ? [
           { title: loaderData.title },
+          { name: 'robots', content: 'noindex' },
           { name: 'description', content: loaderData.description },
         ]
       : [],

@@ -13,9 +13,10 @@ import { toast } from 'sonner';
 
 import { Link, useRouter } from '@/core/i18n/navigation';
 import { envConfigs } from '@/config';
+import { furniturePageHead } from '@/lib/furniture-seo';
 import { cn } from '@/lib/utils';
 import { m } from '@/paraglide/messages.js';
-import { getLocale, localizeUrl } from '@/paraglide/runtime.js';
+import { baseLocale, getLocale, locales } from '@/paraglide/runtime.js';
 import { useGuestPostCheckout } from '@/hooks/use-guest-post-checkout';
 import { formatPrice, guestPostSubmitProblem } from '@/hooks/use-guest-posts';
 import { Footer } from '@/blocks/footer';
@@ -26,6 +27,7 @@ import { PaymentProviderModal } from '@/components/payment-provider-modal';
 import { Button, buttonVariants } from '@/components/ui/button';
 import {
   formatPostDate,
+  hasLocalPostTranslation,
   loadLocalPost,
   type BlogPostDetail,
 } from '@/content/posts';
@@ -59,15 +61,37 @@ export const Route = createFileRoute('/blog/$slug')({
         ],
       };
     }
-    const canonical = localizeUrl(`${envConfigs.app_url}/blog/${post.slug}`, {
-      locale: locale as any,
-    }).href;
+    const languages: readonly (typeof locales)[number][] =
+      post.source === 'local'
+        ? locales.filter((language) =>
+            hasLocalPostTranslation(post.slug, language)
+          )
+        : [baseLocale];
+    const head = furniturePageHead({
+      path: `/blog/${encodeURIComponent(post.slug)}`,
+      locale,
+      languages,
+      title: `${post.title} | ${envConfigs.app_name}`,
+      description: post.description,
+      image: post.image,
+      type: 'article',
+    });
     return {
-      meta: [
-        { title: `${post.title} | ${envConfigs.app_name}` },
-        { name: 'description', content: post.description },
+      ...head,
+      scripts: [
+        {
+          type: 'application/ld+json',
+          children: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'BlogPosting',
+            headline: post.title,
+            description: post.description,
+            datePublished: post.createdAt,
+            mainEntityOfPage: head.links[0].href,
+            inLanguage: languages.includes(locale) ? locale : baseLocale,
+          }).replace(/</g, '\\u003c'),
+        },
       ],
-      links: [{ rel: 'canonical', href: canonical }],
     };
   },
   component: BlogPostPage,

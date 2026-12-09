@@ -8,7 +8,19 @@
    These variables were previously injected by next/font. */
 :root {
   --font-sans: 'Inter Variable', 'Inter', sans-serif;
-  --font-serif-display: 'Libre Baskerville', serif;
+  --font-serif-display: 'Source Serif 4 Variable', serif;
+}
+
+:root {
+  --fd-canvas: #f7f6f0;
+  --fd-paper: #fffefa;
+  --fd-ink: #262820;
+  --fd-muted: #5e6154;
+  --fd-line: #dbddd0;
+  --fd-accent: #38472c;
+  --fd-light: #e8ecd9;
+  --fd-serif: 'Source Serif 4 Variable', Georgia, serif;
+  --fd-sans: 'Inter Variable', system-ui, sans-serif;
 }
 
 @theme inline {
@@ -61,39 +73,39 @@
 
 @layer base {
   :root {
-    --background: oklch(0.977 0.004 75);
-    --foreground: oklch(0.275 0.007 60);
-    --card: oklch(0.988 0.003 75);
-    --card-foreground: oklch(0.275 0.007 60);
-    --popover: oklch(0.988 0.003 75);
-    --popover-foreground: oklch(0.275 0.007 60);
-    --primary: oklch(0.22 0.005 60);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.948 0.006 75);
-    --secondary-foreground: oklch(0.275 0.007 60);
-    --muted: oklch(0.948 0.006 75);
-    --muted-foreground: oklch(0.5 0.005 60);
-    --accent: oklch(0.948 0.006 75);
-    --accent-foreground: oklch(0.275 0.007 60);
+    --background: var(--fd-canvas);
+    --foreground: var(--fd-ink);
+    --card: var(--fd-paper);
+    --card-foreground: var(--fd-ink);
+    --popover: var(--fd-paper);
+    --popover-foreground: var(--fd-ink);
+    --primary: var(--fd-accent);
+    --primary-foreground: var(--fd-paper);
+    --secondary: var(--fd-light);
+    --secondary-foreground: var(--fd-ink);
+    --muted: #eeeee5;
+    --muted-foreground: var(--fd-muted);
+    --accent: var(--fd-light);
+    --accent-foreground: var(--fd-accent);
     --destructive: oklch(0.577 0.245 27.325);
     --destructive-foreground: oklch(0.577 0.245 27.325);
-    --border: oklch(0.908 0.005 75);
-    --input: oklch(0.908 0.005 75);
-    --ring: oklch(0.708 0 0);
+    --border: var(--fd-line);
+    --input: var(--fd-line);
+    --ring: #71864b;
     --chart-1: oklch(0.646 0.222 41.116);
     --chart-2: oklch(0.6 0.118 184.714);
     --chart-3: oklch(0.398 0.07 227.392);
     --chart-4: oklch(0.828 0.189 84.429);
     --chart-5: oklch(0.769 0.188 70.08);
     --radius: 0.625rem;
-    --sidebar: oklch(0.988 0.003 75);
-    --sidebar-foreground: oklch(0.275 0.007 60);
-    --sidebar-primary: oklch(0.22 0.005 60);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.948 0.006 75);
-    --sidebar-accent-foreground: oklch(0.275 0.007 60);
-    --sidebar-border: oklch(0.908 0.005 75);
-    --sidebar-ring: oklch(0.708 0 0);
+    --sidebar: #eeeee5;
+    --sidebar-foreground: var(--fd-ink);
+    --sidebar-primary: var(--fd-accent);
+    --sidebar-primary-foreground: var(--fd-paper);
+    --sidebar-accent: var(--fd-light);
+    --sidebar-accent-foreground: var(--fd-accent);
+    --sidebar-border: var(--fd-line);
+    --sidebar-ring: #71864b;
   }
 
   .dark {

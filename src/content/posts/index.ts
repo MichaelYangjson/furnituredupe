@@ -12,8 +12,9 @@ import { baseLocale } from '@/paraglide/runtime.js';
  * local posts via the pure helpers below.
  */
 export const BLOG_POST_SLUGS = [
-  'what-is-shipany',
-  'blocks-vs-components',
+  'find-furniture-from-a-picture',
+  'how-to-choose-a-coffee-table-size',
+  'how-to-compare-furniture-prices',
 ] as const;
 
 export type BlogPostMeta = {
@@ -68,6 +69,10 @@ export type BlogPostDetail = BlogPost & {
 const postModules = import.meta.glob<PostModule>('/src/content/posts/*.mdx', {
   eager: true,
 });
+
+export function hasLocalPostTranslation(slug: string, locale: string) {
+  return !!postModules[`/src/content/posts/${slug}.${locale}.mdx`];
+}
 
 export function loadLocalPost(slug: string, locale: string): PostModule | null {
   if (!BLOG_POST_SLUGS.includes(slug as (typeof BLOG_POST_SLUGS)[number])) {

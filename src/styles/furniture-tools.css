@@ -1,0 +1,385 @@
+.fd-tools-page {
+  width: min(100% - 48px, 1152px);
+  margin-inline: auto;
+  padding-block: clamp(36px, 6.5vw, 92px) clamp(65px, 9vw, 132px);
+}
+
+.fd-tools-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.78fr);
+  align-items: center;
+  gap: clamp(26px, 5vw, 72px);
+  padding-bottom: clamp(38px, 6vw, 86px);
+}
+
+.fd-tools-intro h1 {
+  max-width: 12ch;
+  margin: 0;
+  font-family: var(--fd-serif);
+  font-size: clamp(51px, 6.5vw, 97px);
+  font-weight: 440;
+  line-height: 0.99;
+  letter-spacing: -0.063em;
+  text-wrap: balance;
+}
+
+:lang(zh) .fd-tools-intro h1 {
+  max-width: 14ch;
+  font-size: clamp(38px, 5.3vw, 74px);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.045em;
+}
+
+.fd-tools-intro > p {
+  max-width: 46ch;
+  margin: 25px 0 0;
+  color: var(--fd-muted);
+  font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.65;
+}
+
+.fd-tools-intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+  margin-top: 28px;
+}
+
+.fd-tools-primary,
+.fd-tools-text-action,
+.fd-tools-bookmark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 45px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 640;
+  text-decoration: none;
+}
+
+.fd-tools-primary {
+  background: var(--fd-accent);
+  color: #fffefa;
+}
+
+.fd-tools-primary:hover:not(:disabled) {
+  background: #4d6039;
+}
+
+.fd-tools-primary:disabled {
+  opacity: 0.67;
+}
+
+.fd-tools-text-action {
+  padding-inline: 0;
+  color: var(--fd-accent);
+}
+
+.fd-tools-text-action:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.fd-tools-hero-image {
+  overflow: hidden;
+  min-width: 0;
+  border-radius: 16px;
+  aspect-ratio: 1.16;
+  background: #c6b9a5;
+}
+
+.fd-tools-hero-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 82%;
+}
+
+.fd-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+
+.fd-tool {
+  min-width: 0;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--fd-line);
+  border-radius: 16px;
+  background: var(--fd-paper);
+  scroll-margin-top: 24px;
+}
+
+.fd-tool-icon {
+  margin-bottom: 15px;
+  color: var(--fd-accent);
+  stroke-width: 1.5;
+}
+
+.fd-tools-page .fd-tool h2 {
+  font-size: clamp(26px, 2.75vw, 42px);
+  line-height: 1.12;
+}
+
+.fd-tool > p {
+  min-height: 3em;
+  margin: 11px 0 0;
+  color: var(--fd-muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.fd-tool-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 13px;
+  margin-block: 19px 20px;
+}
+
+.fd-tools-bookmark {
+  padding-inline: 10px 13px;
+  border: 1px solid #b6c19c;
+  border-radius: 8px;
+  background: #eef1e4;
+  color: var(--fd-accent);
+  user-select: none;
+}
+
+.fd-tools-page .fd-tools-bookmark:not(:disabled) {
+  cursor: grab;
+}
+
+.fd-tools-page .fd-tools-bookmark:not(:disabled):active {
+  cursor: grabbing;
+}
+
+.fd-tools-bookmark:hover {
+  background: #e2e8d1;
+}
+
+.fd-tool-hint {
+  color: var(--fd-muted);
+  font-size: 12px;
+}
+
+.fd-tool details {
+  border-top: 1px solid var(--fd-line);
+}
+
+.fd-tool summary {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 7px;
+  list-style: none;
+  color: var(--fd-accent);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 625;
+}
+
+.fd-tool summary::-webkit-details-marker {
+  display: none;
+}
+
+.fd-tool details[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.fd-install-steps,
+.fd-bookmark-steps {
+  margin: 7px 0 2px;
+  color: var(--fd-muted);
+  font-size: 14px;
+  line-height: 1.58;
+}
+
+.fd-install-steps > div + div,
+.fd-bookmark-steps > li + li {
+  margin-top: 10px;
+}
+
+.fd-install-steps dt {
+  margin-bottom: 2px;
+  color: var(--fd-ink);
+  font-weight: 650;
+}
+
+.fd-install-steps dd {
+  margin-inline-start: 0;
+}
+
+.fd-bookmark-steps {
+  padding-left: 1.3em;
+  list-style: decimal;
+}
+
+.fd-bookmark-address {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 15px;
+}
+
+.fd-bookmark-address input,
+.fd-bookmark-address button {
+  min-height: 44px;
+  border: 1px solid var(--fd-line);
+  border-radius: 7px;
+  background: var(--fd-canvas);
+  color: var(--fd-accent);
+}
+
+.fd-bookmark-address input {
+  flex: 1;
+  min-width: 0;
+  padding-inline: 11px;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+}
+
+.fd-bookmark-address button {
+  display: grid;
+  width: 44px;
+  flex: 0 0 auto;
+  place-items: center;
+}
+
+.fd-bookmark-address button:hover {
+  background: var(--fd-light);
+}
+
+.fd-tools-examples {
+  padding-top: clamp(43px, 6vw, 80px);
+}
+
+.fd-tools-example-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 21px;
+}
+
+.fd-tools-example {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 82px;
+  padding: 6px 12px 6px 6px;
+  border: 1px solid var(--fd-line);
+  border-radius: 13px;
+  background: var(--fd-paper);
+  color: var(--fd-ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.fd-tools-example:hover {
+  border-color: #b6c19c;
+  background: #eef1e4;
+}
+
+.fd-tools-example img {
+  width: 70px;
+  height: 70px;
+  border-radius: 8px;
+  object-fit: contain;
+  background: #fff;
+  mix-blend-mode: multiply;
+}
+
+.fd-tools-example > svg {
+  color: var(--fd-accent);
+}
+
+.fd-tools-return {
+  margin-top: 16px;
+}
+
+@media (max-width: 820px) {
+  .fd-tools-page {
+    width: min(100% - 36px, 680px);
+  }
+
+  .fd-tools-hero {
+    gap: 20px;
+  }
+
+  .fd-tools-intro h1 {
+    font-size: clamp(42px, 8vw, 63px);
+  }
+
+  .fd-tools-hero-image {
+    aspect-ratio: 0.85;
+  }
+
+  .fd-tools-example {
+    grid-template-columns: 51px minmax(0, 1fr);
+    min-height: 63px;
+    padding-inline-end: 9px;
+  }
+
+  .fd-tools-example img {
+    width: 51px;
+    height: 51px;
+  }
+
+  .fd-tools-example > svg {
+    display: none;
+  }
+}
+
+@media (max-width: 575px) {
+  .fd-tools-page {
+    width: min(100% - 32px, 440px);
+    padding-top: 31px;
+  }
+
+  .fd-tools-hero,
+  .fd-tools-grid,
+  .fd-tools-example-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fd-tools-hero {
+    gap: 26px;
+  }
+
+  .fd-tools-hero-image {
+    aspect-ratio: 1.75;
+  }
+
+  .fd-tools-intro > p {
+    margin-top: 18px;
+  }
+
+  .fd-tools-intro-actions {
+    margin-top: 17px;
+  }
+
+  .fd-tool > p {
+    min-height: 0;
+  }
+
+  .fd-tools-example {
+    grid-template-columns: 51px minmax(0, 1fr) auto;
+    padding-inline-end: 15px;
+  }
+
+  .fd-tools-example > svg {
+    display: block;
+  }
+}

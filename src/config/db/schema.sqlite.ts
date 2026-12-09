@@ -936,3 +936,24 @@ export type AffiliateReward = typeof affiliateReward.$inferSelect;
 export type NewAffiliateReward = typeof affiliateReward.$inferInsert;
 export type AffiliateWithdraw = typeof affiliateWithdraw.$inferSelect;
 export type NewAffiliateWithdraw = typeof affiliateWithdraw.$inferInsert;
+
+export const furnitureProduct = table(
+  'furniture_product',
+  {
+    id: text('id').primaryKey(),
+    title: text('title').notNull(),
+    retailer: text('retailer').notNull(),
+    category: text('category').notNull(),
+    url: text('url').notNull(),
+    image: text('image').notNull(),
+    priceCents: integer('price_cents'),
+    published: integer('published', { mode: 'boolean' })
+      .notNull()
+      .default(false),
+    tags: text('tags').notNull().default('[]'),
+    dealStore: text('deal_store'),
+    commercial: text('commercial'),
+    updatedAt: integer('updated_at', { mode: 'timestamp_ms' }).notNull(),
+  },
+  (t) => [index('idx_furniture_product_published').on(t.published, t.updatedAt)]
+);

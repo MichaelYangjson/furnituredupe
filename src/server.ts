@@ -149,15 +149,34 @@ class AssetNotFound extends Error {
 }
 
 async function handleRequest(req: Request): Promise<Response> {
+  const requestUrl = new URL(req.url);
+  if (req.method === 'GET') {
+    const prefixedProduct = requestUrl.pathname.match(
+      /^\/(zh\/)?(https?:\/{1,2}.+)$/i
+    );
+    if (prefixedProduct) {
+      const query = prefixedProduct[2].replace(/^https?:\/+/, 'https://');
+      const home = new URL(prefixedProduct[1] ? '/zh' : '/', requestUrl.origin);
+      home.searchParams.set('q', `${query}${requestUrl.search}`.slice(0, 700));
+      return Response.redirect(home, 302);
+    }
+  }
   // Existing build assets are served by Nitro before reaching this entry.
-  if (new URL(req.url).pathname.startsWith('/assets/'))
+  if (requestUrl.pathname.startsWith('/assets/'))
     throw new AssetNotFound('Not Found');
   const response = withPoweredBy(
     await paraglideMiddleware(req, () => handler.fetch(req))
   );
+  if (
+    /^\/(?:zh\/)?(?:$|(?:shop|categories|collections|search|product|saved|room-edits|deals|alternatives|admin)(?:\/|$))/.test(
+      requestUrl.pathname
+    )
+  ) {
+    response.headers.set('Cache-Control', 'private, no-store');
+  }
   // First-touch attribution: remember UTM params for 30 days so sign-up can
   // stamp them onto the user row. Never overwrite an existing cookie.
-  const params = new URL(req.url).searchParams;
+  const params = requestUrl.searchParams;
   const cookieHeader = req.headers.get('cookie');
   // An invite link click: the latest one wins (last-touch).
   const inviteCode = await inviteCodeToRemember(params, cookieHeader);

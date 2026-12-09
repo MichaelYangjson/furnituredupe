@@ -1,0 +1,479 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+:root {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  color: #f7f7f2;
+  background: #171817;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 20% 0%, #29352e 0, #171817 40%), #171817;
+}
+button,
+input {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+  border: 0;
+}
+.shell {
+  max-width: 1420px;
+  margin: auto;
+  padding: 28px 38px 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #343834;
+  padding-bottom: 20px;
+}
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: #f3c969;
+  color: #171817;
+  font-size: 24px;
+}
+.brand strong {
+  display: block;
+  letter-spacing: 0.12em;
+  font-size: 14px;
+}
+.brand small {
+  display: block;
+  color: #8a938b;
+  font-size: 11px;
+  margin-top: 3px;
+}
+.connection {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: #a9b2aa;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8d6c4f;
+}
+.dot.online {
+  background: #55d68a;
+  box-shadow: 0 0 0 4px #55d68a22;
+}
+.ghost {
+  background: transparent;
+  color: #d8dfd6;
+  border: 1px solid #4b554d;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-size: 12px;
+}
+.lobby {
+  text-align: center;
+  padding: clamp(70px, 14vh, 160px) 20px 120px;
+}
+.eyebrow {
+  color: #f3c969;
+  letter-spacing: 0.2em;
+  font:
+    700 11px 'Space Mono',
+    monospace;
+}
+.lobby h1 {
+  font-size: clamp(40px, 7vw, 88px);
+  line-height: 0.98;
+  letter-spacing: -0.06em;
+  max-width: 800px;
+  margin: 24px auto 22px;
+}
+.lobby p {
+  color: #aab2aa;
+  font-size: 16px;
+}
+.lobby-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 34px auto 13px;
+}
+.lobby-actions input,
+.guess-form input {
+  background: #252a26;
+  border: 1px solid #444d45;
+  color: #f7f7f2;
+  border-radius: 10px;
+  padding: 13px 14px;
+  outline: none;
+}
+.lobby-actions input:first-child {
+  width: 130px;
+}
+.lobby-actions input:nth-child(2) {
+  width: 115px;
+  text-transform: uppercase;
+}
+.primary,
+.start-round {
+  background: #f3c969;
+  color: #171817;
+  border-radius: 10px;
+  padding: 13px 20px;
+  font-weight: 700;
+}
+.microcopy {
+  font-size: 11px;
+  color: #6f786f;
+}
+.game {
+  padding-top: 24px;
+}
+.game-head {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.pill {
+  background: #303a31;
+  color: #f3c969;
+  border-radius: 999px;
+  padding: 7px 11px;
+  font:
+    700 11px 'Space Mono',
+    monospace;
+  margin-right: 10px;
+}
+.muted {
+  color: #a6afa7;
+  font-size: 13px;
+}
+.timer {
+  font:
+    700 28px 'Space Mono',
+    monospace;
+  color: #f3c969;
+}
+.room-code {
+  justify-self: end;
+  color: #88948a;
+  font:
+    11px 'Space Mono',
+    monospace;
+}
+.room-code b {
+  color: #f7f7f2;
+}
+.copy {
+  background: transparent;
+  color: #f3c969;
+  margin-left: 7px;
+}
+.game-grid {
+  display: grid;
+  grid-template-columns: 190px minmax(420px, 1fr) 260px;
+  gap: 16px;
+}
+.players,
+.chat,
+.board-wrap {
+  background: #202420;
+  border: 1px solid #353c36;
+  border-radius: 16px;
+}
+.players,
+.chat {
+  padding: 18px;
+}
+.panel-title {
+  color: #eef3ed;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding-bottom: 14px;
+}
+.panel-title span {
+  color: #8a938b;
+  font-weight: 400;
+}
+.live {
+  float: right;
+  color: #ff7c7c !important;
+  font:
+    700 9px 'Space Mono',
+    monospace;
+}
+.player {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid #303630;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: #3a473c;
+  color: #f3c969;
+  font-size: 13px;
+}
+.player-name {
+  font-size: 12px;
+  flex: 1;
+  color: #ccd4cc;
+}
+.player-name i {
+  display: block;
+  color: #f3c969;
+  font-style: normal;
+  font-size: 9px;
+  margin-top: 3px;
+}
+.player strong {
+  font:
+    11px 'Space Mono',
+    monospace;
+  color: #8f9b91;
+}
+.player.you .avatar {
+  background: #bce7d2;
+  color: #193124;
+}
+.rule {
+  height: 1px;
+  background: #353c36;
+  margin: 18px 0;
+}
+.round-tip {
+  font-size: 11px;
+  color: #89938a;
+  line-height: 1.7;
+}
+.round-tip strong {
+  color: #d9e1d8;
+}
+.board-wrap {
+  padding: 15px;
+  min-width: 0;
+}
+.board-meta {
+  display: flex;
+  justify-content: space-between;
+  color: #879188;
+  font:
+    11px 'Space Mono',
+    monospace;
+  padding: 0 3px 10px;
+}
+.hint b {
+  color: #d9e1d8;
+}
+.word-length {
+  letter-spacing: 4px;
+  color: #5e6a60;
+}
+.board-card {
+  position: relative;
+  aspect-ratio: 1.6;
+  background: #f6f3e9;
+  border-radius: 11px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px #d4d0c2;
+}
+.board-card canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+.canvas-watermark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #b9b5aa;
+  font:
+    12px 'Space Mono',
+    monospace;
+  pointer-events: none;
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 13px;
+  flex-wrap: wrap;
+}
+.colors {
+  display: flex;
+  gap: 6px;
+  margin-right: 8px;
+}
+.color {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--color);
+  border: 2px solid transparent;
+}
+.color.selected {
+  border-color: #fff;
+  box-shadow: 0 0 0 2px #f3c969;
+}
+.tool {
+  background: #303630;
+  color: #c7d0c8;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+}
+.tool.active {
+  background: #f3c969;
+  color: #171817;
+}
+.start-round {
+  margin-left: auto;
+  padding: 9px 13px;
+  font-size: 11px;
+}
+.guess-list {
+  height: 460px;
+  overflow: auto;
+}
+.guess {
+  display: flex;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid #303630;
+  position: relative;
+}
+.guess-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #4c5c50;
+  display: grid;
+  place-items: center;
+  color: #f3c969;
+  font-size: 10px;
+  flex: none;
+}
+.guess b {
+  font-size: 11px;
+}
+.guess p {
+  font-size: 11px;
+  color: #aeb7af;
+  margin: 3px 0 0;
+  line-height: 1.4;
+}
+.guess.correct {
+  background: #244a37;
+  margin: 0 -8px;
+  padding: 10px 8px;
+  border-radius: 7px;
+}
+.check {
+  margin-left: auto;
+  color: #75e5a2;
+}
+.guess-form {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+.guess-form input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  font-size: 11px;
+}
+.guess-form button {
+  width: 34px;
+  border-radius: 9px;
+  background: #f3c969;
+  color: #171817;
+  font-weight: 700;
+}
+footer {
+  display: flex;
+  justify-content: space-between;
+  color: #626d64;
+  font:
+    10px 'Space Mono',
+    monospace;
+  margin-top: auto;
+  padding-top: 22px;
+}
+@media (max-width: 900px) {
+  .shell {
+    padding: 18px;
+  }
+  .game-grid {
+    grid-template-columns: 1fr;
+  }
+  .players {
+    display: none;
+  }
+  .chat {
+    min-height: 280px;
+  }
+  .guess-list {
+    height: 190px;
+  }
+  .game-head {
+    grid-template-columns: 1fr auto;
+  }
+  .room-code {
+    grid-column: 1/-1;
+    justify-self: start;
+    margin-top: 12px;
+  }
+  .connection {
+    display: none;
+  }
+}
+@media (max-width: 520px) {
+  .lobby-actions {
+    flex-wrap: wrap;
+  }
+  .lobby-actions input,
+  .primary {
+    width: 100% !important;
+  }
+  .lobby h1 {
+    font-size: 48px;
+  }
+  .toolbar {
+    gap: 6px;
+  }
+  .start-round {
+    margin-left: 0;
+  }
+}

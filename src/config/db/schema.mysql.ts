@@ -774,3 +774,22 @@ export type AffiliateReward = typeof affiliateReward.$inferSelect;
 export type NewAffiliateReward = typeof affiliateReward.$inferInsert;
 export type AffiliateWithdraw = typeof affiliateWithdraw.$inferSelect;
 export type NewAffiliateWithdraw = typeof affiliateWithdraw.$inferInsert;
+
+export const furnitureProduct = table(
+  'furniture_product',
+  {
+    id: varchar191('id').primaryKey(),
+    title: text('title').notNull(),
+    retailer: varchar191('retailer').notNull(),
+    category: varchar191('category').notNull(),
+    url: text('url').notNull(),
+    image: text('image').notNull(),
+    priceCents: int('price_cents'),
+    published: boolean('published').notNull().default(false),
+    tags: text('tags').notNull(),
+    dealStore: varchar191('deal_store'),
+    commercial: varchar191('commercial'),
+    updatedAt: timestamp('updated_at', { fsp: 3 }).notNull(),
+  },
+  (t) => [index('idx_furniture_product_published').on(t.published, t.updatedAt)]
+);

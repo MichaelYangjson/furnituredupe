@@ -1,0 +1,262 @@
+.fd-product-page {
+  padding-block: clamp(18px, 4.5vw, 54px) clamp(36px, 7vw, 84px);
+}
+
+.fd-product-breadcrumb {
+  margin-bottom: 19px;
+  color: var(--fd-muted);
+  font-size: 13px;
+  font-weight: 530;
+}
+
+.fd-product-breadcrumb ol,
+.fd-product-breadcrumb li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.fd-product-breadcrumb a:hover,
+.fd-detail-related header a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.fd-detail-product {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 88px);
+}
+
+.fd-detail-image {
+  position: relative;
+  display: grid;
+  width: 100%;
+  align-self: stretch;
+  min-height: 350px;
+  aspect-ratio: 1.15;
+  margin: 0;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--fd-line);
+  border-radius: 15px;
+  background: #eeede6;
+}
+
+.fd-detail-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.fd-detail-image .fd-image-fallback {
+  width: 48px;
+  height: 48px;
+}
+
+.fd-detail-info {
+  padding: 10px 0;
+  overflow-wrap: anywhere;
+}
+
+.fd-detail-retailer,
+.fd-detail-price-label,
+.fd-detail-price-note {
+  color: var(--fd-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.fd-detail-retailer {
+  margin: 0 0 11px;
+  font-weight: 650;
+}
+
+.fd-detail-product h1,
+.fd-detail-missing h1 {
+  margin: 0;
+  font: 560 clamp(36px, 4.4vw, 60px) / 1.04 var(--fd-serif);
+  letter-spacing: -0.054em;
+}
+
+.fd-detail-pricing {
+  margin: 21px 0;
+}
+
+.fd-detail-price-label {
+  margin: 0;
+}
+
+.fd-detail-prices {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.fd-detail-prices strong {
+  font-size: clamp(25px, 3.5vw, 34px);
+  font-weight: 650;
+  line-height: 1.24;
+  letter-spacing: -0.045em;
+}
+
+.fd-detail-prices del {
+  color: var(--fd-muted);
+  font-size: 15px;
+}
+
+.fd-detail-price-note {
+  max-width: 48ch;
+  margin: 7px 0 0;
+}
+
+.fd-detail-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fd-detail-primary,
+.fd-detail-shop,
+.fd-detail-save {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 1px solid var(--fd-line);
+  border-radius: 8px;
+  background: var(--fd-paper);
+  color: var(--fd-accent);
+  font-size: 13px;
+  font-weight: 650;
+  text-align: center;
+}
+
+.fd-detail-primary,
+.fd-detail-save[aria-pressed='true'] {
+  border-color: var(--fd-accent);
+  background: var(--fd-accent);
+  color: var(--fd-paper);
+}
+
+.fd-detail-primary:hover {
+  background: #48563c;
+}
+
+.fd-detail-shop:hover,
+.fd-detail-save:hover {
+  border-color: var(--fd-muted);
+}
+
+.fd-detail-actions svg {
+  flex: 0 0 auto;
+}
+
+.fd-detail-save {
+  width: 44px;
+  padding: 0;
+}
+
+.fd-detail-tags {
+  margin: 22px 0 0;
+}
+
+.fd-detail-tags h2 {
+  margin: 0 0 7px;
+  color: var(--fd-muted);
+  font-size: 13px;
+  font-weight: 620;
+}
+
+.fd-detail-tags ul {
+  margin: 0;
+}
+
+.fd-detail-related {
+  margin-top: clamp(32px, 7vw, 86px);
+  padding-top: clamp(18px, 3vw, 30px);
+  border-top: 1px solid var(--fd-line);
+}
+
+.fd-detail-related header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 7px 16px;
+  margin-bottom: 17px;
+}
+
+.fd-detail-related h2 {
+  margin: 0;
+  font: 560 clamp(27px, 4vw, 43px) / 1.12 var(--fd-serif);
+  letter-spacing: -0.05em;
+}
+
+.fd-detail-related header a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--fd-accent);
+  font-size: 13px;
+  font-weight: 620;
+}
+
+.fd-detail-missing {
+  max-width: 680px;
+  margin: 20px auto 0;
+  padding: 32px 18px;
+  text-align: center;
+}
+
+.fd-detail-missing p {
+  margin: 12px 0 20px;
+  color: var(--fd-muted);
+  font-size: 15px;
+}
+
+@media (max-width: 740px) {
+  .fd-detail-product {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 17px;
+  }
+
+  .fd-detail-image {
+    min-height: 0;
+    max-height: 450px;
+    aspect-ratio: 1.25;
+  }
+
+  .fd-detail-product h1,
+  .fd-detail-missing h1 {
+    font-size: clamp(32px, 8.5vw, 46px);
+  }
+
+  .fd-detail-pricing {
+    margin-block: 16px;
+  }
+}
+
+@media (max-width: 425px) {
+  .fd-detail-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+  }
+
+  .fd-detail-actions .fd-detail-primary {
+    grid-column: 1 / -1;
+  }
+
+  .fd-detail-related .fd-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

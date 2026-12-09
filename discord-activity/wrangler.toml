@@ -1,0 +1,20 @@
+name = "doodle-duel-activity"
+main = "worker/index.js"
+compatibility_date = "2026-10-30"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "client/dist"
+binding = "ASSETS"
+
+[vars]
+DISCORD_CLIENT_ID = "1574631233101627492"
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "Room"
+script_name = "doodle-duel-activity"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]

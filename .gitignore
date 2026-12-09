@@ -1,5 +1,6 @@
 # dependencies
 /node_modules
+**/node_modules/
 /.pnp
 .pnp.*
 .yarn/*
@@ -20,7 +21,11 @@ src/paraglide/
 # cloudflare — wrangler.jsonc is your working copy (real D1 id, URLs);
 # the committed template is wrangler.example.jsonc
 /.wrangler/
+**/.wrangler/
 wrangler.jsonc
+
+# Standalone Discord Activity build output
+/discord-activity/client/dist/
 
 # claude code local state
 .claude/scheduled_tasks.lock
@@ -40,6 +45,7 @@ wrangler.jsonc
 # misc
 .DS_Store
 *.pem
+/key.txt
 
 # debug
 npm-debug.log*

@@ -12,6 +12,7 @@ import {
 import { createServerFn } from '@tanstack/react-start';
 import { ThemeProvider } from 'next-themes';
 
+import { Link } from '@/core/i18n/navigation';
 import { envConfigs } from '@/config';
 import {
   APPEARANCE_CONFIG_KEYS,
@@ -28,10 +29,12 @@ import {
 } from '@/config/appearance';
 import { parseCookieConsent } from '@/lib/cookie-consent';
 import { getQueryClient } from '@/lib/query-client';
-import { getLocale, locales, localizeUrl } from '@/paraglide/runtime.js';
+import { m } from '@/paraglide/messages.js';
+import { getLocale } from '@/paraglide/runtime.js';
 import { useAppearance } from '@/hooks/use-appearance';
 import { useCookieConsent } from '@/hooks/use-cookie-consent';
 import { CookieConsent } from '@/blocks/cookie-consent';
+import { FurnitureSite } from '@/blocks/furniture-site';
 import { Ads } from '@/components/analytics/ads';
 import { DataAny } from '@/components/analytics/dataany';
 import { GoogleAnalytics } from '@/components/analytics/google-analytics';
@@ -132,31 +135,24 @@ const getAnalyticsConfigs = createServerFn().handler(async () => {
 export const Route = createRootRoute({
   loader: () => getAnalyticsConfigs(),
   head: () => {
-    // head() runs on the SSR server AND again on the client during hydration.
-    // On the client, app_url falls back to the localhost dev default when
-    // VITE_APP_URL wasn't inlined into the client bundle at build — which would
-    // emit a second, localhost set of hreflang links. Prefer the live origin
-    // on the client so it always matches; the server uses the configured URL.
-    const appUrl =
-      (typeof window !== 'undefined' && window.location?.origin) ||
-      envConfigs.app_url ||
-      '';
     return {
       meta: [
         { charSet: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        { name: 'theme-color', content: '#f7f6f0' },
         { title: envConfigs.app_name },
         { name: 'description', content: envConfigs.app_description },
         { name: 'generator', content: 'ShipAny' },
       ],
       links: [
-        { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
-        { rel: 'apple-touch-icon', href: '/favicon.svg' },
-        ...locales.map((loc) => ({
-          rel: 'alternate',
-          hrefLang: loc,
-          href: localizeUrl(`${appUrl}/`, { locale: loc }).href,
-        })),
+        {
+          rel: 'icon',
+          href: '/icons/furniture-favicon.png',
+          type: 'image/png',
+          sizes: '96x96',
+        },
+        { rel: 'manifest', href: '/manifest.webmanifest' },
+        { rel: 'apple-touch-icon', href: '/icons/furniture-apple-touch.png' },
       ],
     };
   },
@@ -249,35 +245,41 @@ function RootDocument({ children }: { children: ReactNode }) {
 
 function NotFound() {
   return (
-    <div className="bg-background text-foreground flex min-h-screen flex-col items-center justify-center gap-4">
-      <h1 className="text-6xl font-bold">404</h1>
-      <p className="text-muted-foreground">Page not found</p>
-      <a href="/" className="text-sm underline underline-offset-4">
-        Back to home
-      </a>
-    </div>
+    <FurnitureSite>
+      <main className="fd-section fd-interior-content">
+        <div className="fd-page-intro">
+          <h1>{m['common.not_found.message']()}</h1>
+          <p>404</p>
+        </div>
+        <Link href="/" className="text-primary underline underline-offset-4">
+          {m['common.not_found.back_home']()}
+        </Link>
+      </main>
+    </FurnitureSite>
   );
 }
 
 function RootError({ error, reset }: ErrorComponentProps) {
   return (
-    <div className="bg-background text-foreground flex min-h-screen flex-col items-center justify-center gap-4">
-      <h1 className="text-4xl font-bold">Oops</h1>
-      <p className="text-muted-foreground">
-        Something went wrong. Please try again.
-      </p>
-      {import.meta.env.DEV && error instanceof Error && (
-        <pre className="bg-muted mt-2 max-w-lg overflow-auto rounded p-4 text-xs">
-          {error.message}
-        </pre>
-      )}
-      <button
-        type="button"
-        onClick={reset}
-        className="text-sm underline underline-offset-4"
-      >
-        Try again
-      </button>
-    </div>
+    <FurnitureSite preview>
+      <main className="fd-section fd-interior-content">
+        <div className="fd-page-intro">
+          <h1>{m['common.error.title']()}</h1>
+          <p>{m['common.error.message']()}</p>
+        </div>
+        {import.meta.env.DEV && error instanceof Error && (
+          <pre className="bg-muted mb-4 max-w-lg overflow-auto rounded p-4 text-xs">
+            {error.message}
+          </pre>
+        )}
+        <button
+          type="button"
+          onClick={reset}
+          className="text-primary underline underline-offset-4"
+        >
+          {m['common.error.retry']()}
+        </button>
+      </main>
+    </FurnitureSite>
   );
 }

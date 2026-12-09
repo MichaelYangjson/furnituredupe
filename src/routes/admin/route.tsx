@@ -9,6 +9,7 @@ import {
   LayoutDashboard,
   Settings,
   Shield,
+  Sofa,
 } from 'lucide-react';
 
 import { envConfigs } from '@/config';
@@ -55,6 +56,12 @@ function AdminLayout() {
       href: '/admin/affiliates',
       label: m['admin.nav.affiliates'](),
       icon: Handshake,
+      group,
+    },
+    {
+      href: '/admin/furniture',
+      label: m['furniture_listing.nav'](),
+      icon: Sofa,
       group,
     },
     {
