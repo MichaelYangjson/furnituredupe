@@ -59,7 +59,9 @@ export function catalogHead(
     ? catalogCategories[category][locale]
     : undefined;
   const path = category ? `/shop/furniture/${category}` : '/shop/furniture';
-  const title = categoryTitle ? `${categoryTitle} | ${copy.title}` : copy.title;
+  const title = categoryTitle
+    ? `${categoryTitle} | ${copy.title}`
+    : copy.overviewTitle;
   const filtered = Boolean(
     search.q || search.store || search.max || search.sort
   );
@@ -454,7 +456,7 @@ export function CatalogBrowse({
             </nav>
             <div className="fdc-masthead-copy">
               <div>
-                <h1 id="fdc-title">{categoryName ?? copy.title}</h1>
+                <h1 id="fdc-title">{categoryName ?? copy.overviewTitle}</h1>
                 <p>
                   {categoryName
                     ? copy.categoryDescription(categoryName)

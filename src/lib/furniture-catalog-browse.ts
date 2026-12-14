@@ -82,8 +82,9 @@ export const catalogCopy = {
   en: {
     home: 'Home',
     title: 'Shop furniture',
+    overviewTitle: 'Compare Furniture Prices',
     description:
-      'Explore furniture from US retailers. Browse by category, compare prices, and find similar pieces.',
+      'Compare furniture prices from U.S. retailers. Browse sofas, chairs, and tables, filter by retailer or budget, and sort by price to find similar pieces for less.',
     categoryDescription: (category: string) =>
       `Explore ${category.toLocaleLowerCase('en-US')} from US retailers and find alternatives that fit your space.`,
     categories: 'Shop by category',
@@ -119,8 +120,9 @@ export const catalogCopy = {
   zh: {
     home: '首页',
     title: '选购家具',
+    overviewTitle: '家具价格对比',
     description:
-      '浏览美国商家的家具，按类别查找、比较价格，发现适合你的相似款。',
+      '对比美国商家的家具价格。浏览沙发、椅子和桌子，按商家或预算筛选，也可以按价格排序查找更实惠的相似款。',
     categoryDescription: (category: string) =>
       `浏览美国商家的${category}，找到适合你家空间的相似款。`,
     categories: '按家具类型浏览',
