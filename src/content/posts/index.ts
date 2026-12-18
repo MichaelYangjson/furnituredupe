@@ -15,6 +15,7 @@ export const BLOG_POST_SLUGS = [
   'find-furniture-from-a-picture',
   'how-to-choose-a-coffee-table-size',
   'how-to-compare-furniture-prices',
+  'ikea-baggboda-side-table-alternatives',
 ] as const;
 
 export type BlogPostMeta = {
