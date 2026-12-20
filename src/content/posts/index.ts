@@ -12,6 +12,7 @@ import { baseLocale } from '@/paraglide/runtime.js';
  * local posts via the pure helpers below.
  */
 export const BLOG_POST_SLUGS = [
+  'ikea-kallax-alternatives-bin-fit',
   'find-furniture-from-a-picture',
   'how-to-choose-a-coffee-table-size',
   'how-to-compare-furniture-prices',
