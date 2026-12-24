@@ -12,6 +12,7 @@ import { baseLocale } from '@/paraglide/runtime.js';
  * local posts via the pure helpers below.
  */
 export const BLOG_POST_SLUGS = [
+  'counter-stool-seat-height',
   'sofa-delivery-doorway-measurements',
   'kallax-door-insert-clearance',
   'ikea-kallax-alternatives-bin-fit',
