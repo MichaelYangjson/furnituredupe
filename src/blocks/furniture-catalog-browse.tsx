@@ -462,6 +462,28 @@ export function CatalogBrowse({
                     ? copy.categoryDescription(categoryName)
                     : copy.description}
                 </p>
+                {!category && (
+                  <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm font-medium">
+                    <Link
+                      className="underline underline-offset-4"
+                      href="/blog/how-to-compare-furniture-prices"
+                    >
+                      {m['furniture.compare_costs']()}
+                    </Link>
+                    <Link
+                      className="underline underline-offset-4"
+                      href="/blog/sofa-delivery-doorway-measurements"
+                    >
+                      {m['furniture.check_sofa_fit']()}
+                    </Link>
+                    <Link
+                      className="underline underline-offset-4"
+                      href="/blog/counter-stool-seat-height"
+                    >
+                      {m['furniture.stool_size']()}
+                    </Link>
+                  </div>
+                )}
                 {category === 'coffee-tables' && (
                   <Link
                     className="mt-3 inline-block text-sm font-semibold underline underline-offset-4"

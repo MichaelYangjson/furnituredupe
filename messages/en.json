@@ -1,4 +1,7 @@
 {
+  "furniture.stool_size": "Choose a counter stool height",
+  "furniture.check_sofa_fit": "Measure a doorway for sofa delivery",
+  "furniture.compare_costs": "Compare delivery costs and item prices",
   "$schema": "https://inlang.com/schema/inlang-message-format",
   "common.metadata.title": "Furniture Dupe",
   "common.metadata.description": "Find similar furniture by photo, product link, or chat.",
@@ -1643,8 +1646,8 @@
   "admin.updates.installed": "Current",
   "admin.updates.empty": "No releases yet.",
   "admin.updates.unavailable": "Couldn't load the changelog right now. Use \"Full changelog\" to read it on the ShipAny site.",
-  "furniture.meta_title": "Furniture Dupe Finder | Find Affordable Furniture Lookalikes",
-  "furniture.meta_description": "Find similar furniture for less. Upload a photo, paste a product link, or describe a sofa, chair, or table to discover lookalikes from U.S. retailers.",
+  "furniture.meta_title": "Furniture Dupe Finder | Search by Photo, Link or Style",
+  "furniture.meta_description": "Upload a photo or paste a product link to find similar furniture at US stores. Compare price, finish and dimensions before choosing a sofa, table or chair.",
   "furniture.hero_first": "Find Your",
   "furniture.hero_last": "Furniture Dupe",
   "furniture.hero_description": "Looking for a similar sofa, chair, or table for less? Start with a photo, product link, or description to find furniture lookalikes from U.S. retailers.",
